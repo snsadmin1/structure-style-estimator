@@ -1,0 +1,114 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f3f3;
+  color: #111;
+}
+
+.app {
+  max-width: 480px;
+  margin: auto;
+  padding: 16px;
+}
+
+.header {
+  background: #111;
+  color: white;
+  padding: 24px;
+  border-radius: 24px;
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: #ccc;
+}
+
+.card,
+.result,
+.script {
+  background: white;
+  padding: 18px;
+  border-radius: 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 14px;
+  margin-top: 6px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.checks label {
+  font-weight: normal;
+}
+
+.checks input {
+  width: auto;
+  margin-right: 8px;
+}
+
+.result {
+  background: #111;
+  color: white;
+}
+
+.result p {
+  margin: 0;
+  color: #ccc;
+}
+
+.result h2 {
+  font-size: 28px;
+  margin: 10px 0 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.grid div {
+  background: #222;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+.grid span {
+  display: block;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.grid strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.script h3 {
+  margin-top: 0;
+}
+
+.script p {
+  line-height: 1.5;
+}
