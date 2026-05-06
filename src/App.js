@@ -13,7 +13,17 @@ export default function App() {
   const [contingency, setContingency] = useState(10);
 
   const pricing = {
-    bathroom: { label: "Full Bathroom Renovation", unit: "project", basic: [9000, 13000], mid: [13000, 20000], high: [20000, 32000] },
+    bathroom: { 
+      label: "Full Bathroom Renovation", 
+      unit: "bathroom", 
+      includedSqft: 40,
+      basic: [9000, 13000],
+      basicExtra: [75, 125],
+      mid: [13000, 20000],
+      midExtra: [125, 200],
+      high: [20000, 32000],
+      highExtra: [200, 350]
+    },
     halfBath: { label: "Half Bath / Powder Room", unit: "project", basic: [3500, 6000], mid: [6000, 10000], high: [10000, 16000] },
   
     kitchen: { label: "Kitchen Renovation", unit: "sqft", basic: [90, 140], mid: [140, 210], high: [210, 315] },
@@ -50,6 +60,7 @@ export default function App() {
   
     smallJob: { label: "Small Job / Handyman Work", unit: "project", basic: [350, 700], mid: [700, 1800], high: [1800, 4000] },
   };
+
   function money(num) {
     return num.toLocaleString("en-US", {
       style: "currency",
@@ -65,15 +76,20 @@ export default function App() {
     let baseLow = 0;
     let baseHigh = 0;
 
-    if (item.unit === "project") {
-      baseLow = range[0] * quantity;
-      baseHigh = range[1] * quantity;
-    } else if (item.unit === "each" || item.unit === "fixture" || item.unit === "opening/item" || item.unit === "linear ft") {
-      baseLow = range[0] * quantity;
-      baseHigh = range[1] * quantity;
-    } else {
+    if (item.unit === "bathroom") {
+      const base = item[finish];
+      const extra = item[finish + "Extra"];
+      const included = item.includedSqft || 40;
+      const extraSqft = Math.max(0, sqft - included);
+
+      baseLow = base[0] + (extraSqft * extra[0]);
+      baseHigh = base[1] + (extraSqft * extra[1]);
+    } else if (item.unit === "sqft") {
       baseLow = range[0] * sqft;
       baseHigh = range[1] * sqft;
+    } else {
+      baseLow = range[0] * quantity;
+      baseHigh = range[1] * quantity;
     }
 
     if (layoutChange) {
@@ -112,6 +128,7 @@ export default function App() {
   }
 
   const result = calculate();
+  const usesSqft = result.item.unit === "sqft" || result.item.unit === "bathroom";
 
   return (
     <div className="app">
@@ -130,14 +147,12 @@ export default function App() {
           ))}
         </select>
 
-        {["sqft"].includes(result.item.unit) && (
+        {usesSqft ? (
           <>
             <label>Square Feet</label>
             <input type="number" value={sqft} onChange={(e) => setSqft(Number(e.target.value))} />
           </>
-        )}
-
-        {!["sqft"].includes(result.item.unit) && (
+        ) : (
           <>
             <label>Quantity ({result.item.unit})</label>
             <input type="number" value={quantity} onChange={(e) => setQuantity(Number(e.target.value))} />
