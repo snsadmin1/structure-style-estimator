@@ -78,6 +78,14 @@ export default function App() {
   
     electrical: { label: "Electrical Work", unit: "opening/item", basic: [125, 250], mid: [250, 500], high: [500, 1100] },
   
+    concrete: { 
+      label: "Concrete Work", 
+      unit: "sqft", 
+      basic: [8, 12], 
+      mid: [12, 18], 
+      high: [18, 30] 
+    },
+    
     smallJob: { label: "Small Job / Handyman Work", unit: "project", basic: [350, 700], mid: [700, 1800], high: [1800, 4000] },
   };
 
