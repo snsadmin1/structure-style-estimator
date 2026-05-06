@@ -13,27 +13,43 @@ export default function App() {
   const [contingency, setContingency] = useState(10);
 
   const pricing = {
-    bathroom: { label: "Full Bathroom Renovation", unit: "project", basic: [18000, 26000], mid: [25000, 38000], high: [40000, 65000] },
-    halfBath: { label: "Half Bath / Powder Room", unit: "project", basic: [9000, 15000], mid: [14000, 22000], high: [22000, 35000] },
-    kitchen: { label: "Kitchen Renovation", unit: "sqft", basic: [175, 275], mid: [275, 450], high: [450, 700] },
-    addition: { label: "Addition", unit: "sqft", basic: [225, 275], mid: [275, 325], high: [325, 400] },
-    newBuild: { label: "New Build", unit: "sqft", basic: [225, 325], mid: [325, 475], high: [475, 700] },
-    renovation: { label: "General Renovation", unit: "sqft", basic: [75, 125], mid: [125, 225], high: [225, 375] },
-    flooring: { label: "Flooring", unit: "sqft", basic: [8, 14], mid: [14, 24], high: [24, 40] },
-    roof: { label: "Roof Replacement", unit: "sqft", basic: [7, 10], mid: [10, 15], high: [15, 22] },
-    door: { label: "Door Install / Replacement", unit: "each", basic: [450, 900], mid: [900, 1800], high: [1800, 3500] },
-    window: { label: "Window Replacement", unit: "each", basic: [650, 1100], mid: [1100, 1800], high: [1800, 3000] },
-    deck: { label: "Deck Build / Rebuild", unit: "sqft", basic: [45, 70], mid: [70, 110], high: [110, 175] },
-    basement: { label: "Basement Finish", unit: "sqft", basic: [75, 125], mid: [125, 200], high: [200, 325] },
-    painting: { label: "Interior Painting", unit: "sqft", basic: [3, 5], mid: [5, 8], high: [8, 12] },
-    drywall: { label: "Drywall / Finish Work", unit: "sqft", basic: [4, 7], mid: [7, 11], high: [11, 16] },
-    trim: { label: "Trim / Finish Carpentry", unit: "linear ft", basic: [8, 15], mid: [15, 30], high: [30, 55] },
-    siding: { label: "Siding", unit: "sqft", basic: [8, 14], mid: [14, 24], high: [24, 40] },
-    plumbing: { label: "Plumbing Work", unit: "fixture", basic: [650, 1200], mid: [1200, 2500], high: [2500, 5000] },
-    electrical: { label: "Electrical Work", unit: "opening/item", basic: [250, 500], mid: [500, 1000], high: [1000, 2500] },
-    smallJob: { label: "Small Job / Handyman Work", unit: "project", basic: [750, 1500], mid: [1500, 3500], high: [3500, 7500] },
+    bathroom: { label: "Full Bathroom Renovation", unit: "project", basic: [9000, 13000], mid: [13000, 20000], high: [20000, 32000] },
+    halfBath: { label: "Half Bath / Powder Room", unit: "project", basic: [3500, 6000], mid: [6000, 10000], high: [10000, 16000] },
+  
+    kitchen: { label: "Kitchen Renovation", unit: "sqft", basic: [90, 140], mid: [140, 210], high: [210, 315] },
+  
+    addition: { label: "Addition", unit: "sqft", basic: [150, 175], mid: [175, 200], high: [200, 250] },
+  
+    newBuild: { label: "New Build", unit: "sqft", basic: [140, 180], mid: [180, 240], high: [240, 320] },
+  
+    renovation: { label: "General Renovation", unit: "sqft", basic: [30, 55], mid: [55, 90], high: [90, 150] },
+  
+    flooring: { label: "Flooring", unit: "sqft", basic: [4, 7], mid: [7, 11], high: [11, 18] },
+  
+    roof: { label: "Roof Replacement", unit: "sqft", basic: [3.5, 6], mid: [6, 9], high: [9, 14] },
+  
+    door: { label: "Door Install / Replacement", unit: "each", basic: [250, 450], mid: [450, 900], high: [900, 1800] },
+  
+    window: { label: "Window Replacement", unit: "each", basic: [350, 600], mid: [600, 1000], high: [1000, 1800] },
+  
+    deck: { label: "Deck Build / Rebuild", unit: "sqft", basic: [25, 40], mid: [40, 65], high: [65, 100] },
+  
+    basement: { label: "Basement Finish", unit: "sqft", basic: [40, 65], mid: [65, 110], high: [110, 180] },
+  
+    painting: { label: "Interior Painting", unit: "sqft", basic: [1.5, 2.5], mid: [2.5, 4], high: [4, 6] },
+  
+    drywall: { label: "Drywall / Finish Work", unit: "sqft", basic: [2, 3.5], mid: [3.5, 6], high: [6, 9] },
+  
+    trim: { label: "Trim / Finish Carpentry", unit: "linear ft", basic: [4, 8], mid: [8, 15], high: [15, 28] },
+  
+    siding: { label: "Siding", unit: "sqft", basic: [4, 7], mid: [7, 12], high: [12, 20] },
+  
+    plumbing: { label: "Plumbing Work", unit: "fixture", basic: [300, 600], mid: [600, 1200], high: [1200, 2500] },
+  
+    electrical: { label: "Electrical Work", unit: "opening/item", basic: [125, 250], mid: [250, 500], high: [500, 1100] },
+  
+    smallJob: { label: "Small Job / Handyman Work", unit: "project", basic: [350, 700], mid: [700, 1800], high: [1800, 4000] },
   };
-
   function money(num) {
     return num.toLocaleString("en-US", {
       style: "currency",
