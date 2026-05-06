@@ -16,7 +16,7 @@ export default function App() {
     bathroom: { label: "Full Bathroom Renovation", unit: "project", basic: [18000, 26000], mid: [25000, 38000], high: [40000, 65000] },
     halfBath: { label: "Half Bath / Powder Room", unit: "project", basic: [9000, 15000], mid: [14000, 22000], high: [22000, 35000] },
     kitchen: { label: "Kitchen Renovation", unit: "sqft", basic: [175, 275], mid: [275, 450], high: [450, 700] },
-    addition: { label: "Addition", unit: "sqft", basic: [275, 375], mid: [375, 525], high: [525, 750] },
+    addition: { label: "Addition", unit: "sqft", basic: [225, 275], mid: [275, 325], high: [325, 400] },
     newBuild: { label: "New Build", unit: "sqft", basic: [225, 325], mid: [325, 475], high: [475, 700] },
     renovation: { label: "General Renovation", unit: "sqft", basic: [75, 125], mid: [125, 225], high: [225, 375] },
     flooring: { label: "Flooring", unit: "sqft", basic: [8, 14], mid: [14, 24], high: [24, 40] },
