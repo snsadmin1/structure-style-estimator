@@ -40,7 +40,21 @@ export default function App() {
   
     door: { label: "Door Install / Replacement", unit: "each", basic: [250, 450], mid: [450, 900], high: [900, 1800] },
   
-    window: { label: "Window Replacement", unit: "each", basic: [350, 600], mid: [600, 1000], high: [1000, 1800] },
+    window: { 
+      label: "Window Replacement", 
+      unit: "each", 
+      basic: [450, 700], 
+      mid: [700, 1100], 
+      high: [1100, 1900] 
+    },
+    
+    windowNew: { 
+      label: "New Construction Windows", 
+      unit: "each", 
+      basic: [550, 800], 
+      mid: [800, 1200], 
+      high: [1200, 2000] 
+    },
   
     deck: { label: "Deck Build / Rebuild", unit: "sqft", basic: [25, 40], mid: [40, 65], high: [65, 100] },
   
@@ -48,13 +62,19 @@ export default function App() {
   
     painting: { label: "Interior Painting", unit: "sqft", basic: [1.5, 2.5], mid: [2.5, 4], high: [4, 6] },
   
-    drywall: { label: "Drywall / Finish Work", unit: "sqft", basic: [2, 3.5], mid: [3.5, 6], high: [6, 9] },
+    drywall: { 
+      label: "Drywall / Finish Work", 
+      unit: "sheet", 
+      basic: [45, 45], 
+      mid: [45, 45], 
+      high: [45, 45] 
+    },
   
     trim: { label: "Trim / Finish Carpentry", unit: "linear ft", basic: [4, 8], mid: [8, 15], high: [15, 28] },
   
     siding: { label: "Siding", unit: "sqft", basic: [4, 7], mid: [7, 12], high: [12, 20] },
   
-    plumbing: { label: "Plumbing Work", unit: "fixture", basic: [300, 600], mid: [600, 1200], high: [1200, 2500] },
+    plumbing: { label: "Plumbing Work", unit: "fixture", basic: [800, 900], mid: [900, 1100], high: [1100, 2000] },
   
     electrical: { label: "Electrical Work", unit: "opening/item", basic: [125, 250], mid: [250, 500], high: [500, 1100] },
   
